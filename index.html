@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  background:
+    radial-gradient(circle at 15% 20%, #65204c 0%, transparent 35%),
+    radial-gradient(circle at 85% 80%, #35105b 0%, transparent 40%),
+    linear-gradient(135deg, #090611, #190b22, #260d29);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, #ffb5dc, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 90% 60%, #ffb5dc, transparent),
+    radial-gradient(2px 2px at 10% 90%, white, transparent);
+  background-size: 180px 180px;
+  z-index: -1;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #ff75b8;
+  opacity: .6;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, #ff4f9a, #d58aff);
+  z-index: 100;
+  transition: width .4s;
+}
+
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 65px 18px 35px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.page.active {
+  display: flex;
+  animation: pageIn .6s ease;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  width: 100%;
+  max-width: 470px;
+  padding: 30px 23px;
+  text-align: center;
+  border: 1px solid rgba(255, 151, 204, .35);
+  border-radius: 25px;
+  background: rgba(35, 15, 43, .78);
+  box-shadow: 0 0 35px rgba(255, 67, 153, .12);
+  backdrop-filter: blur(15px);
+}
+
+h1 {
+  color: #ff9dcc;
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+h2 {
+  color: #ffc0df;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #f5e8f2;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.small {
+  color: #d8b7d3;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.big-emoji {
+  font-size: 65px;
+  margin: 12px;
+  display: block;
+}
+
+button {
+  border: none;
+  padding: 13px 24px;
+  margin: 10px 5px 0;
+  border-radius: 30px;
+  background: linear-gradient(110deg, #ff4f9a, #a855f7);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #ff4f9a35;
+  transition: .25s;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+.outline {
+  background: transparent;
+  border: 1px solid #ff83bd;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff8ac1, transparent);
+  margin: 20px 0;
+}
+
+/* PAGE 1 */
+
+.envelope {
+  font-size: 90px;
+  animation: envelopeMove 2s infinite ease-in-out;
+}
+
+@keyframes envelopeMove {
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+/* PAGE 2 */
+
+.letter {
+  text-align: left;
+  padding: 18px;
+  border-radius: 15px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.letter p {
+  margin-bottom: 12px;
+}
+
+/* PAGE 3 GAME */
+
+.game-info {
+  display: flex;
+  justify-content: space-around;
+  margin: 15px 0;
+  color: #ffc1df;
+  font-weight: bold;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin: 20px auto;
+  max-width: 340px;
+}
+
+.game-card {
+  height: 70px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #55204e, #261333);
+  border: 1px solid #b45b91;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: .25s;
+}
+
+.game-card.open {
+  background: linear-gradient(145deg, #ff8ac1, #9e5ad4);
+  transform: rotateY(180deg);
+}
+
+.game-card.matched {
+  background: linear-gradient(145deg, #277b64, #164b49);
+  border-color: #83f5ca;
+  cursor: default;
+}
+
+.game-card:active {
+  transform: scale(.94);
+}
+
+/* PAGE 4 QUIZ */
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 13px;
+  border: 1px solid #a75c91;
+  border-radius: 13px;
+  background: rgba(255,255,255,.06);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.quiz-option:hover {
+  background: rgba(255, 110, 174, .2);
+}
+
+.quiz-option.correct {
+  background: #17664f;
+  border-color: #80f0be;
+}
+
+.quiz-option.wrong {
+  background: #7d304e;
+  border-color: #ff9ab7;
+}
+
+/* PAGE 5 PROMISES */
+
+.promise {
+  padding: 13px;
+  margin: 10px 0;
+  text-align: left;
+  border-radius: 13px;
+  background: rgba(255,255,255,.06);
+  border-left: 3px solid #ff77b8;
+  color: #ffe5f2;
+}
+
+/* PAGE 6 TEDDY */
+
+.teddy {
+  display: inline-block;
+  font-size: 85px;
+  animation: teddy 2s infinite ease-in-out;
+}
+
+@keyframes teddy {
+  50% { transform: translateY(-9px) rotate(4deg); }
+}
+
+/* PAGE 7 */
+
+.final-heart {
+  font-size: 85px;
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+/* CELEBRATION */
+
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 0, 15, .9);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  overflow: hidden;
+}
+
+.celebration.show {
+  display: flex;
+  animation: fadeIn .4s ease;
+}
+
+.win-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 360px;
+  padding: 32px 20px;
+  text-align: center;
+  border: 1px solid #ff8bc5;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #35102f, #170d25);
+  box-shadow: 0 0 45px #ff4fa855;
+  animation: popUp .7s cubic-bezier(.2,1.5,.5,1);
+}
+
+.win-card h1 {
+  font-size: 32px;
+}
+
+.win-emoji {
+  font-size: 65px;
+  animation: bounce 1s infinite alternate;
+}
+
+.confetti {
+  position: absolute;
+  top: -30px;
+  font-size: 25px;
+  pointer-events: none;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes popUp {
+  from { transform: scale(.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+  to { transform: translateY(-12px) rotate(8deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media(max-width:380px) {
+  h1 { font-size: 26px; }
+  .card { padding: 25px 15px; }
+  .game-card { height: 62px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="card">
+    <div class="envelope">💌</div>
+    <p>A little surprise, made with care...</p>
+    <h1>Dear Falak ❤️</h1>
+    <p>
+      I have something special for you.
+      A little journey with some memories,
+      a game and a message from my heart.
+    </p>
+    <div class="divider"></div>
+    <button onclick="goTo(2)">Open Your Surprise ✨</button>
+    <p class="small">Take your time. No rush. 🌸</p>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="card">
+    <span class="big-emoji">🥺💗</span>
+    <h1>A Letter For You</h1>
+    <div class="letter">
+      <p>Dear Begum, ❤️</p>
+      <p>
+        Mujhe pata hai ke kabhi kabhi meri baaton ya actions
+        se tumhara dil hurt hua hoga. Aur agar meri kisi baat
+        se tumhein takleef hui, toh I'm genuinely sorry.
+      </p>
+      <p>
+        Main perfect nahi hoon, lekin main apni mistakes
+        samajhna aur unhein improve karna chahta hoon.
+      </p>
+      <p>
+        Tumhari feelings mere liye important hain.
+        Main chahta hoon ke hum ek doosre ko samjhein,
+        respect karein aur calmly baat karein.
+      </p>
+      <p>
+        I don't expect everything to become okay instantly.
+        Take your time. ❤️
+      </p>
+      <p>With a sincere apology. 🌷</p>
+    </div>
+    <button onclick="goTo(3)">Next: Let's Play 🎮</button>
+  </div>
+</section>
+
+<!-- PAGE 3 MEMORY GAME -->
+<section class="page" id="page3">
+  <div class="card">
+    <span class="big-emoji">🎮</span>
+    <h1>Matching Hearts</h1>
+    <p>Find all 6 matching pairs to unlock your surprise!</p>
+
+    <div class="game-info">
+      <span>Moves: <span id="moves">0</span></span>
+      <span>Pairs: <span id="pairs">0</span>/6</span>
+    </div>
+
+    <div class="game-grid" id="gameGrid"></div>
+
+    <p class="small" id="gameMessage">Find the matching emojis! 💕</p>
+    <button class="outline" onclick="startGame()">Restart Game ↻</button>
+    <button id="gameNext" onclick="goTo(4)" style="display:none">
+      Continue 🎉
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 4 QUIZ -->
+<section class="page" id="page4">
+  <div class="card">
+    <span class="big-emoji">🧠💞</span>
+    <h1>Little Love Quiz</h1>
+    <p>Three fun questions are waiting for you!</p>
+
+    <div class="divider"></div>
+
+    <h2 id="question">Question 1</h2>
+    <div id="options"></div>
+    <p id="quizFeedback" class="small"></p>
+    <p class="small" id="quizCounter">Question 1 of 3</p>
+    <button id="quizNext" onclick="nextQuestion()" style="display:none">
+      Next Question ➜
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 5 PROMISES -->
+<section class="page" id="page5">
+  <div class="card">
+    <span class="big-emoji">🤝❤️</span>
+    <h1>My Promises</h1>
+    <p>Some things I want to keep in mind:</p>
+
+    <div class="promise">🌸 I will try to listen and understand before reacting.</div>
+    <div class="promise">💗 I will respect your feelings and your personal space.</div>
+    <div class="promise">🫶 I will communicate honestly and calmly.</div>
+    <div class="promise">✨ I will work on my mistakes instead of just saying sorry.</div>
+    <div class="promise">🌷 I will respect your decisions, even when things are difficult.</div>
+
+    <button onclick="goTo(6)">One More Surprise 🎁</button>
+  </div>
+</section>
+
+<!-- PAGE 6 TEDDY -->
+<section class="page" id="page6">
+  <div class="card">
+    <span class="big-emoji">🎁</span>
+    <h1>A Tiny Gift For You</h1>
+    <p>Tap the gift to reveal your surprise!</p>
+
+    <div id="giftBox" style="font-size:90px;cursor:pointer;margin:25px 0"
+         onclick="openGift()">🎁</div>
+
+    <div id="giftMessage" style="display:none">
+      <div class="teddy">🧸</div>
+      <h2>For Begum 💗</h2>
+      <p>
+        A little teddy, a little smile,
+        and a reminder that kindness
+        and understanding always matter.
+      </p>
+      <p style="margin-top:12px">
+        Sending you lots of good wishes! 🌸✨
+      </p>
+    </div>
+
+    <button id="giftNext" onclick="goTo(7)" style="display:none">
+      Final Page 💌
+    </button>
+  </div>
+</section>
+
+<!-- PAGE 7 FINAL -->
+<section class="page" id="page7">
+  <div class="card">
+    <div class="final-heart">❤️</div>
+    <h1>One Last Thing...</h1>
+    <p>
+      Begum, I hope this little surprise brought a smile
+      to your face.
+    </p>
+    <div class="divider"></div>
+    <h2>Can we talk when you're ready? 🥺</h2>
+    <p>
+      No pressure, no rush. I will respect your time
+      and whatever you feel.
+    </p>
+    <button onclick="finalAnswer('yes')">Yes, let's talk 💗</button>
+    <button class="outline" onclick="finalAnswer('time')">I need some time 🌷</button>
+    <p id="finalMessage" style="margin-top:20px"></p>
+    <p class="small">Made with sincerity ❤️</p>
+  </div>
+</section>
+
+<!-- WIN CELEBRATION -->
+<div class="celebration" id="celebration">
+  <div class="win-card">
+    <div class="win-emoji" id="winEmoji">🏆💖</div>
+    <h1 id="winTitle">YOU DID IT!</h1>
+    <p id="winText">
+      Congratulations Begum! 🎉
+      <br><br>
+      You completed the challenge!
+      Here's a little celebration just for you. 🌸
+    </p>
+    <button onclick="closeCelebration()">Continue 💌</button>
+  </div>
+</div>
+
+<script>
+/* PAGE NAVIGATION */
+
+let currentPage = 1;
+
+function goTo(number) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number).classList.add("active");
+  currentPage = number;
+
+  document.getElementById("progress").style.width =
+    (number / 7 * 100) + "%";
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* FLOATING HEARTS */
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = ["❤️","💕","💗","✨","🌸"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (12 + Math.random()*18) + "px";
+  heart.style.animationDuration = (5 + Math.random()*6) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 11000);
+}, 700);
+
+/* CELEBRATION */
+
+function showCelebration(title, message, emoji) {
+  const screen = document.getElementById("celebration");
+
+  document.getElementById("winTitle").textContent = title;
+  document.getElementById("winText").innerHTML = message;
+  document.getElementById("winEmoji").textContent = emoji;
+
+  screen.classList.add("show");
+
+  const emojis = ["💖","🎉","✨","🌸","⭐","💕","🎊","💜"];
+
+  for (let i = 0; i < 85; i++) {
+    const item = document.createElement("div");
+    item.className = "confetti";
+    item.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    item.style.left = Math.random()*100 + "vw";
+    item.style.animationDelay = Math.random()*1.8 + "s";
+    item.style.animationDuration = (2.5 + Math.random()*2) + "s";
+    screen.appendChild(item);
+
+    setTimeout(() => item.remove(), 5000);
+  }
+}
+
+function closeCelebration() {
+  document.getElementById("celebration").classList.remove("show");
+}
+
+/* MEMORY MATCH GAME */
+
+const symbols = ["❤️","🌸","🧸","💌","⭐","🦋"];
+let gameCards = [];
+let firstCard = null;
+let lockGame = false;
+let moves = 0;
+let matchedPairs = 0;
+
+function startGame() {
+  gameCards = [...symbols, ...symbols]
+    .sort(() => Math.random() - .5);
+
+  firstCard = null;
+  lockGame = false;
+  moves = 0;
+  matchedPairs = 0;
+
+  document.getElementById("moves").textContent = "0";
+  document.getElementById("pairs").textContent = "0";
+  document.getElementById("gameMessage").textContent =
+    "Find the matching emojis! 💕";
+  document.getElementById("gameNext").style.display = "none";
+
+  const grid = document.getElementById("gameGrid");
+  grid.innerHTML = "";
+
+  gameCards.forEach((symbol, index) => {
+    const card = document.createElement("div");
+    card.className = "game-card";
+    card.textContent = "❔";
+    card.dataset.symbol = symbol;
+    card.dataset.index = index;
+    card.onclick = () => flipCard(card);
+    grid.appendChild(card);
+  });
+}
+
+function flipCard(card) {
+  if (lockGame ||
+      card.classList.contains("open") ||
+      card.classList.contains("matched")) return;
+
+  card.classList.add("open");
+  card.textContent = card.dataset.symbol;
+
+  if (!firstCard) {
+    firstCard = card;
+    return;
+  }
+
+  moves++;
+  document.getElementById("moves").textContent = moves;
+
+  if (firstCard.dataset.symbol === card.dataset.symbol) {
+    firstCard.classList.add("matched");
+    card.classList.add("matched");
+
+    firstCard = null;
+    matchedPairs++;
+
+    document.getElementById("pairs").textContent = matchedPairs;
+
+    if (matchedPairs === 6) {
+      document.getElementById("gameMessage").textContent =
+        "Amazing! You matched every heart! 💖";
+
+      document.getElementById("gameNext").style.display = "inline-block";
+
+      setTimeout(() => {
+        showCelebration(
+          "YOU DID IT!",
+          "All 6 pairs matched! 🏆<br><br>You're a memory game champion, Begum! 🎉💗",
+          "🏆💖"
+        );
+      }, 450);
+    }
+
+  } else {
+    const previous = firstCard;
+    firstCard = null;
+    lockGame = true;
+
+    setTimeout(() => {
+      previous.classList.remove("open");
+      card.classList.remove("open");
+      previous.textContent = "❔";
+      card.textContent = "❔";
+      lockGame = false;
+    }, 850);
+  }
+}
+
+startGame();
+
+/* QUIZ */
+
+const questions = [
+  {
+    question: "What makes a relationship stronger?",
+    options: ["Respect and understanding 💗","Arguments all the time 😅","Ignoring each other 🙈"],
+    answer: 0
+  },
+  {
+    question: "What should we do after a misunderstanding?",
+    options: ["Never talk again","Communicate calmly 🫶","Blame each other"],
+    answer: 1
+  },
+  {
+    question: "What's a beautiful way to show care?",
+    options: ["Respecting feelings 🌸","Forcing someone","Never listening"],
+    answer: 0
+  }
+];
+
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function loadQuestion() {
+  const q = questions[quizIndex];
+
+  document.getElementById("question").textContent = q.question;
+  document.getElementById("quizCounter").textContent =
+    "Question " + (quizIndex + 1) + " of " + questions.length;
+
+  document.getElementById("quizFeedback").textContent = "";
+  document.getElementById("quizNext").style.display = "none";
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+  quizAnswered = false;
+
+  q.options.forEach((option, index) => {
+    const btn = document.createElement("button");
+    btn.className = "quiz-option";
+    btn.textContent = option;
+    btn.onclick = () => chooseAnswer(index, btn);
+    options.appendChild(btn);
+  });
+}
+
+function chooseAnswer(index, button) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const q = questions[quizIndex];
+  const all = document.querySelectorAll(".quiz-option");
+
+  all.forEach(btn => btn.disabled = true);
+
+  if (index === q.answer) {
+    quizScore++;
+    button.classList.add("correct");
+    document.getElementById("quizFeedback").textContent =
+      "Correct! Great answer! 💖";
+  } else {
+    button.classList.add("wrong");
+    all[q.answer].classList.add("correct");
+    document.getElementById("quizFeedback").textContent =
+      "Good try! The highlighted answer is correct. 🌸";
+  }
+
+  document.getElementById("quizNext").style.display = "inline-block";
+  document.getElementById("quizNext").textContent =
+    quizIndex === questions.length - 1 ? "See Result 🎉" : "Next Question ➜";
+}
+
+function nextQuestion() {
+  if (quizIndex < questions.length - 1) {
+    quizIndex++;
+    loadQuestion();
+  } else {
+    document.getElementById("question").textContent = "Quiz Completed!";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("quizFeedback").textContent =
+      "Your score: " + quizScore + " / 3";
+
+    document.getElementById("quizCounter").textContent =
+      "Well done, Begum! 💗";
+
+    document.getElementById("quizNext").style.display = "none";
+
+    setTimeout(() => {
+      showCelebration(
+        "QUIZ COMPLETED!",
+        "You finished all 3 questions! 🎊<br><br>Your score: " +
+        quizScore + " / 3<br><br>Well played, Begum! 💖",
+        "🌟🏆"
+      );
+    }, 400);
+
+    const continueBtn = document.createElement("button");
+    continueBtn.textContent = "Continue to Promises 💌";
+    continueBtn.onclick = () => goTo(5);
+    document.getElementById("options").appendChild(continueBtn);
+  }
+}
+
+loadQuestion();
+
+/* TEDDY GIFT */
+
+function openGift() {
+  document.getElementById("giftBox").style.display = "none";
+  document.getElementById("giftMessage").style.display = "block";
+  document.getElementById("giftNext").style.display = "inline-block";
+
+  showCelebration(
+    "A LITTLE SURPRISE!",
+    "A special little gift for Begum! 🧸<br><br>Hope this brings a smile to your face. 💗",
+    "🎁🧸"
+  );
+}
+
+/* FINAL ANSWER */
+
+function finalAnswer(answer) {
+  const message = document.getElementById("finalMessage");
+
+  if (answer === "yes") {
+    message.innerHTML =
+      "Thank you for being open to talking. 💗<br>Let's listen to each other and understand calmly. 🌸";
+  } else {
+    message.innerHTML =
+      "That's completely okay. Take all the time you need. 🌷<br>Your feelings and space matter. ❤️";
+  }
+
+  showCelebration(
+    "THANK YOU! 💗",
+    "Thank you for reaching the end of this little surprise, Begum. 🌸<br><br>Whatever you decide, I respect it. ❤️",
+    "💌✨"
+  );
+}
+</script>
+
+</body>
+</html>
